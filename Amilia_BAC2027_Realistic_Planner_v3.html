@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amilia — BAC 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#070811;--panel:rgba(17,20,35,.72);--panel2:rgba(255,255,255,.045);--line:rgba(255,255,255,.10);--text:#f8f8fc;--muted:#a8adbf;--purple:#9587ff;--cyan:#62ead7;--pink:#e9a5cf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 12% 12%,rgba(119,88,255,.25),transparent 30%),radial-gradient(circle at 90% 20%,rgba(40,222,205,.15),transparent 28%),radial-gradient(circle at 55% 90%,rgba(218,104,177,.10),transparent 30%)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.28;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,#000 0%,transparent 75%)}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.18;pointer-events:none;z-index:-1}.o1{width:280px;height:280px;background:#8d7dff;left:-80px;top:30%}.o2{width:240px;height:240px;background:#59e4d1;right:-70px;top:65%}
+.wrap{width:min(1120px,92%);margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:700;letter-spacing:2px}.logo span{color:var(--purple)}.navright{display:flex;align-items:center;gap:10px}.badge,.lang{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:9px 13px;border-radius:999px;color:var(--muted);font-size:12px}.lang{cursor:pointer;color:white}
+.hero{min-height:calc(100vh - 82px);display:grid;place-items:center;text-align:center;position:relative}.heroInner{padding:70px 0}.eyebrow{font-size:12px;letter-spacing:3px;color:var(--cyan);font-weight:700}.hello{font-family:"Playfair Display",serif;font-size:clamp(58px,11vw,128px);line-height:.9;letter-spacing:-5px;margin:25px 0 26px;background:linear-gradient(100deg,#fff 20%,#c2baff 55%,#75e9da);-webkit-background-clip:text;color:transparent}.hero p{max-width:690px;margin:auto;color:var(--muted);font-size:18px;line-height:1.8}.heroBtns{margin-top:34px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{border:0;color:#fff;background:linear-gradient(135deg,#9587ff,#6255e8);padding:15px 22px;border-radius:16px;font-weight:700;cursor:pointer;box-shadow:0 15px 45px rgba(117,99,255,.22);transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 20px 55px rgba(117,99,255,.35)}.btn.ghost{background:rgba(255,255,255,.045);border:1px solid var(--line);box-shadow:none}.scroll{margin-top:75px;color:#777d91;font-size:11px;letter-spacing:2px;animation:bob 2.2s infinite}@keyframes bob{50%{transform:translateY(7px)}} 
+.app{display:none;padding:30px 0 90px}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--muted);font-size:12px}.progress{height:4px;background:#181b2a;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:.6s cubic-bezier(.2,.8,.2,1)}
+.question{display:none;min-height:72vh;align-items:center}.question.active{display:grid;animation:enter .65s ease}@keyframes enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}.qbox{max-width:850px;margin:auto;width:100%}.qnum{color:var(--purple);font-size:13px;font-weight:700;letter-spacing:2px}.qtitle{font-family:"Playfair Display",serif;font-size:clamp(35px,5vw,58px);margin:12px 0}.qsub{color:var(--muted);font-size:16px;line-height:1.7}.card{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:28px;backdrop-filter:blur(22px);box-shadow:0 25px 90px rgba(0,0,0,.25)}input[type=text]{width:100%;padding:17px 18px;background:#0c0f1d;border:1px solid var(--line);border-radius:16px;color:white;font-size:17px;outline:none}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.option{padding:19px;border:1px solid var(--line);background:var(--panel2);border-radius:18px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}.option:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(149,135,255,.12),transparent);transform:translateX(-100%);transition:.6s}.option:hover:before{transform:translateX(100%)}.option:hover{transform:translateY(-3px);border-color:rgba(149,135,255,.5)}.option.selected{background:rgba(149,135,255,.14);border-color:var(--purple);box-shadow:0 0 0 1px rgba(149,135,255,.12)}.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.check{padding:15px;border:1px solid var(--line);border-radius:15px;text-align:center;cursor:pointer;color:#d8dbea}.check.selected{border-color:var(--cyan);background:rgba(98,234,215,.08);color:white}.range{width:100%;accent-color:var(--purple)}.rangeVal{text-align:center;font-size:42px;font-weight:700;margin:16px}.controls{display:flex;justify-content:space-between;margin-top:24px}.hint{color:#777e93;font-size:12px;line-height:1.6;margin-top:15px}
+.result{display:none;animation:enter .8s ease}.resultHero{text-align:center;padding:80px 0 45px}.resultTitle{font-family:"Playfair Display",serif;font-size:clamp(44px,7vw,78px);margin:16px 0;background:linear-gradient(90deg,#fff,#bcb5ff,#7be8d8);-webkit-background-clip:text;color:transparent}.summary{max-width:720px;margin:auto;color:var(--muted);line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:29px;margin-top:7px}.section{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:28px}.section h2{margin-top:0;font-family:"Playfair Display",serif;font-size:31px}.subjectGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.subject{padding:19px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}.subject h3{margin:0 0 7px}.subject p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.meter{height:6px;background:#1b1e2d;border-radius:99px;margin-top:13px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.letter{position:relative;overflow:hidden;margin-top:18px;padding:45px 38px;border-radius:30px;border:1px solid rgba(233,165,207,.2);background:radial-gradient(circle at 15% 20%,rgba(149,135,255,.20),transparent 35%),radial-gradient(circle at 85% 80%,rgba(233,165,207,.14),transparent 30%),rgba(255,255,255,.035)}.heart{font-size:34px;animation:heart 1.7s infinite}@keyframes heart{50%{transform:scale(1.12)}}.letter h2{font-family:"Playfair Display",serif;font-size:39px;margin:10px 0 20px}.letter p{color:#d9dbea;font-size:17px;line-height:2.05;margin:13px 0}.signature{margin-top:25px;color:#bcb5ff;font-family:"Playfair Display",serif;font-size:23px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.foot{margin-top:25px;color:#696f83;font-size:11px;line-height:1.7}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:#171b2c;border:1px solid var(--line);padding:12px 16px;border-radius:13px;opacity:0;transition:.3s;z-index:10}.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:700px){.options,.subjectGrid{grid-template-columns:1fr}.checks{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.nav{height:70px}.badge{display:none}.letter{padding:30px 22px}.letter p{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap">
+<header class="nav">
+ <div class="logo">AMILIA<span>.</span></div>
+ <div class="navright"><div class="badge">BAC 2027 · ALGERIA</div><button class="lang" id="langBtn" onclick="toggleLang()">FR / AR</button></div>
+</header>
+
+<section class="hero" id="hero">
+ <div class="heroInner">
+  <div class="eyebrow">A STUDY SPACE MADE FOR YOU</div>
+  <div class="hello">Hi Amilia.</div>
+  <p id="heroText">Tu n'as pas besoin d'étudier plus. Tu as besoin de comprendre comment <b>toi</b>, tu apprends le mieux — puis de construire un système qui te donne confiance.</p>
+  <div class="heroBtns"><button class="btn" onclick="start()" id="startBtn">Commencer mon diagnostic ✦</button><button class="btn ghost" onclick="document.getElementById('how').scrollIntoView()">Découvrir</button></div>
+  <div class="scroll">SCROLL TO EXPLORE · ↓</div>
+ </div>
+</section>
+
+<section class="app" id="app">
+ <div class="topline"><span id="stepLabel">01 / 08</span><span>PERSONAL STUDY PROFILE</span></div><div class="progress"><i id="prog"></i></div>
+
+ <div class="question active" data-step="1"><div class="qbox"><div class="qnum">01 · IDENTITY</div><div class="qtitle" id="t1">Comment veux-tu que je t'appelle ?</div><div class="qsub">Ton espace sera construit autour de toi.</div><div class="card"><input id="name" type="text" value="Amilia"></div><div class="controls"><span></span><button class="btn" onclick="next()">Continuer →</button></div></div></div>
+
+ <div class="question" data-step="2"><div class="qbox"><div class="qnum">02 · BAC 2027</div><div class="qtitle">Quelle est ta filière ?</div><div class="qsub">Cela permet de donner plus de poids aux matières qui comptent pour ton parcours.</div><div class="card options" id="branch"><div class="option" onclick="pick(this,'Sciences expérimentales')">Sciences expérimentales</div><div class="option" onclick="pick(this,'Mathématiques')">Mathématiques</div><div class="option" onclick="pick(this,'Technique / Génie')">Technique / Génie</div><div class="option" onclick="pick(this,'Gestion et économie')">Gestion et économie</div><div class="option" onclick="pick(this,'Lettres et philosophie')">Lettres et philosophie</div><div class="option" onclick="pick(this,'Langues étrangères')">Langues étrangères</div></div><div class="controls"><button class="btn ghost" onclick="prev()">←</button><button class="btn" onclick="next()">Continuer →</button></div></div></div>
+
+ <div class="question" data-step="3"><div class="qbox"><div class="qnum">03 · TIME</div><div class="qtitle">Combien d'heures peux-tu vraiment étudier par jour ?</div><div class="card"><input id="hours" class="range" type="range" min="1" max="8" value="3" oninput="hv.textContent=this.value"><div class="rangeVal"><span id="hv">3</span> h</div><div class="hint">On préfère une routine réaliste tenue pendant des mois à une journée parfaite tenue pendant deux jours.</div></div><div class="controls"><button class="btn ghost" onclick="prev()">←</button><button class="btn" onclick="next()">Continuer →</button></div></div></div>
+
+ <div class="question" data-step="4"><div class="qbox"><div class="qnum">04 · ENERGY</div><div class="qtitle">À quel moment ton cerveau fonctionne le mieux ?</div><div class="card options"><div class="option" onclick="pick(this,'Matin')">☀️ Le matin</div><div class="option" onclick="pick(this,'Après-midi')">🌤️ L'après-midi</div><div class="option" onclick="pick(this,'Soir')">🌙 Le soir</div><div class="option" onclick="pick(this,'Variable')">✨ Ça dépend des jours</div></div><div class="controls"><button class="btn ghost" onclick="prev()">←</button><button class="btn" onclick="next()">Continuer →</button></div></div></div>
+
+ <div class="question" data-step="5"><div class="qbox"><div class="qnum">05 · STRENGTHS</div><div class="qtitle">Dans quelles matières te sens-tu forte ?</div><div class="qsub">Sélectionne toutes celles qui te correspondent.</div><div class="card checks" id="strong"><div class="check" onclick="toggle(this)">Maths</div><div class="check" onclick="toggle(this)">Physique</div><div class="check" onclick="toggle(this)">Sciences</div><div class="check" onclick="toggle(this)">Arabe</div><div class="check" onclick="toggle(this)">Français</div><div class="check" onclick="toggle(this)">Anglais</div><div class="check" onclick="toggle(this)">Philo</div><div class="check" onclick="toggle(this)">Info</div></div><div class="controls"><button class="btn ghost" onclick="prev()">←</button><button class="btn" onclick="next()">Continuer →</button></div></div></div>
+
+ <div class="question" data-step="6"><div class="qbox"><div class="qnum">06 · BLOCKER</div><div class="qtitle">Qu'est-ce qui te bloque le plus ?</div><div class="card options"><div class="option" onclick="pick(this,'Procrastination')">Je remets toujours à plus tard</div><div class="option" onclick="pick(this,'Compréhension')">Je comprends difficilement</div><div class="option" onclick="pick(this,'Mémoire')">J'oublie après avoir compris</div><div class="option" onclick="pick(this,'Exercices')">Je connais le cours mais bloque aux exercices</div><div class="option" onclick="pick(this,'Stress')">Le stress et la peur du BAC</div><div class="option" onclick="pick(this,'Organisation')">Je ne sais pas organiser mon temps</div></div><div class="controls"><button class="btn ghost" onclick="prev()">←</button><button class="btn" onclick="next()">Continuer →</button></div></div></div>
+
+ <div class="question" data-step="7"><div class="qbox"><div class="qnum">07 · METHOD</div><div class="qtitle">Comment étudies-tu actuellement ?</div><div class="card options"><div class="option" onclick="pick(this,'Résumés')">Je fais beaucoup de résumés</div><div class="option" onclick="pick(this,'Vidéos')">Je regarde des explications puis j'applique</div><div class="option" onclick="pick(this,'Exercices')">Je commence directement par les exercices</div><div class="option" onclick="pick(this,'Répétition')">Je relis jusqu'à mémoriser</div><div class="option" onclick="pick(this,'Mix')">Je mélange plusieurs méthodes</div></div><div class="controls"><button class="btn ghost" onclick="prev()">←</button><button class="btn" onclick="next()">Continuer →</button></div></div></div>
+
+ <div class="question" data-step="8"><div class="qbox"><div class="qnum">08 · SUPPORT</div><div class="qtitle">Quand tu te sens fatiguée, qu'est-ce qui t'aide vraiment ?</div><div class="card options"><div class="option" onclick="pick(this,'Mots')">Des mots qui me rassurent</div><div class="option" onclick="pick(this,'Plan')">Un plan clair, étape par étape</div><div class="option" onclick="pick(this,'Repos')">Pouvoir me reposer sans culpabiliser</div><div class="option" onclick="pick(this,'Mix')">Un peu de tout</div></div><div class="controls"><button class="btn ghost" onclick="prev()">←</button><button class="btn" onclick="finish()">Créer mon plan ✦</button></div></div></div>
+
+ <div class="result" id="result">
+  <div class="resultHero"><div class="eyebrow">YOUR PERSONAL SYSTEM</div><div class="resultTitle" id="hello">Hi Amilia.</div><p class="summary">J'ai transformé tes réponses en une structure réaliste de travail à la maison. Les pourcentages ci-dessous sont des <b>pourcentages de temps de travail personnel</b>, pas des coefficients officiels : ils s'adaptent à ton niveau, tes difficultés et ton temps disponible.</p></div>
+  <div class="stats"><div class="stat"><span>Temps de travail personnel</span><strong id="rHours">21h / semaine</strong></div><div class="stat"><span>Format recommandé</span><strong>45–60 min</strong></div><div class="stat"><span>Priorité</span><strong id="rPriority">Organisation</strong></div></div>
+  <div class="section" style="padding:20px"><p style="margin:0;color:#a8adbf;line-height:1.8"><b style="color:#fff">Important :</b> une matière de compréhension (maths/physique/sciences) ne se traite pas comme une matière de mémorisation. Le moteur attribue donc du temps à la <b>résolution</b>, au <b>rappel actif</b>, aux <b>erreurs</b> et aux <b>sujets BAC</b> selon le type de matière.</p></div>
+  <div class="section"><h2>Ton plan de matières</h2><div class="subjectGrid" id="subjects"></div></div>
+  <div class="section"><h2>La méthode, matière par matière</h2><div class="subjectGrid">
+   <div class="subject"><h3>Mathématiques</h3><p>Comprendre une propriété → refaire l'exemple sans regarder → exercices faciles → moyens → sujets BAC chronométrés. Tiens un carnet d'erreurs.</p></div>
+   <div class="subject"><h3>Physique</h3><p>Identifier les données et unités → choisir le modèle/loi → écrire la relation → calculer avec unités → vérifier la cohérence du résultat.</p></div>
+   <div class="subject"><h3>Sciences naturelles</h3><p>Observe les documents avant la correction : hypothèse → indices → interprétation → conclusion. Entraîne-toi à rédiger des réponses précises.</p></div>
+   <div class="subject"><h3>Matières à mémoriser</h3><p>Remplace la relecture infinie par le rappel actif : ferme le cours, pose-toi des questions, réponds, puis corrige. Reviens dessus après 1, 3, 7 et 14 jours.</p></div>
+  </div></div>
+  <div class="letter">
+   <div class="heart">♡</div>
+   <h2>Amilia, lis ceci quand tu doutes.</h2>
+   <p>Je sais que parfois tu peux regarder tout ce qu'il te reste à faire et avoir l'impression que c'est énorme. Les chapitres, les exercices, les contrôles, le BAC qui se rapproche… et tu peux te demander si tu vas vraiment y arriver.</p>
+   <p>Alors je veux que tu te rappelles d'une chose : <b>tu n'as pas besoin de tout réussir aujourd'hui.</b> Tu as seulement besoin de faire le prochain petit pas. Une page. Un exercice. Une heure. Puis une autre demain.</p>
+   <p>Je ne veux pas que tu étudies parce que tu as peur de me décevoir. Je ne veux pas que tu te sentes obligée d'être parfaite. Je veux que tu travailles parce que je sais à quel point tu es capable de construire quelque chose dont tu seras fière.</p>
+   <p>Et si un jour tu n'as plus d'énergie, tu as le droit de t'arrêter. <b>Te reposer n'est pas abandonner.</b> Une mauvaise journée ne détruit pas tous les efforts que tu as déjà faits. Tu peux recommencer le lendemain, doucement, sans te juger.</p>
+   <p>Si tu rates un exercice, ce n'est pas toi qui es nulle. C'est juste un exercice que ton cerveau n'a pas encore appris à résoudre. Si tu oublies un cours, ce n'est pas un échec. C'est une invitation à le revoir autrement. Si tu as peur, tu peux avoir peur <i>et</i> continuer.</p>
+   <p>Et surtout, ne mesure jamais ta valeur à une note. Une note mesure une performance à un moment donné. Elle ne mesure pas ton cœur, tes efforts, ta gentillesse, ton courage, ni la personne que tu es.</p>
+   <p><b>Je t'aime.</b> Et je suis avec toi. Pas seulement les jours où tu réussis. Je suis avec toi les jours où tu pleures, les jours où tu doutes, les jours où tu n'arrives à étudier que vingt minutes, et même les jours où tu n'arrives à rien faire.</p>
+   <p>Tu n'as pas à porter tout ça toute seule. Respire. Bois un peu d'eau. Repose-toi si tu en as besoin. Puis, quand tu seras prête, on recommencera ensemble.</p>
+   <p>Je crois en toi même quand toi, pendant quelques minutes, tu n'arrives plus à y croire.</p>
+   <div class="signature">Je suis là. Toujours. — ❤️</div>
+  </div>
+  <div class="actions"><button class="btn" onclick="makePDF()">Exporter ton guide PDF ↗</button><button class="btn ghost" onclick="location.reload()">Recommencer</button></div>
+  <div class="foot">Guide personnalisé à partir de tes réponses. Les pourcentages sont des recommandations de temps de travail personnel et non des coefficients officiels. Les contenus officiels du BAC 2027 doivent être vérifiés avec les programmes et instructions du Ministère de l'Éducation nationale algérien.</div>
+ </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let step=1,data={};
+function start(){document.getElementById('hero').style.display='none';document.getElementById('app').style.display='block';render();window.scrollTo(0,0)}
+function render(){document.querySelectorAll('.question').forEach(q=>q.classList.remove('active'));let q=document.querySelector(`[data-step="${step}"]`);if(q)q.classList.add('active');document.getElementById('stepLabel').textContent=String(step).padStart(2,'0')+' / 08';document.getElementById('prog').style.width=((step-1)/8*100)+'%';window.scrollTo({top:0,behavior:'smooth'})}
+function next(){if(step===1)data.name=document.getElementById('name').value.trim()||'Amilia';if(step===2&&!data.branch){toast('Choisis ta filière pour continuer.');return}step++;render()}
+function prev(){step--;render()}
+function pick(el,val){el.parentElement.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');data['s'+step]=val;if(step===2)data.branch=val}
+function toggle(el){el.classList.toggle('selected')}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
+function finish(){
+ data.name=document.getElementById('name').value.trim()||'Amilia';
+ data.hours=+document.getElementById('hours').value;
+ data.strong=[...document.querySelectorAll('.check.selected')].map(x=>x.textContent.trim());
+
+ const weakness=data.s6||'Organisation';
+ const energy=data.s4||'Variable';
+
+ // BAC 2027 study model requested for Amilia:
+ // Maths / Physics / Sciences = core problem-solving subjects.
+ // English = language practice.
+ // Islamic Education + History/Geography = memorisation/recall.
+ // Percentages are HOME-STUDY allocation, not official BAC coefficients.
+ const base={
+   'Maths':30,'Physique':24,'Sciences':22,
+   'Histoire-Géo':10,'Anglais':7,'Islamique':7
+ };
+
+ // Adaptive modifiers: never let a subject collapse to a token session.
+ let w={...base};
+ const strong=data.strong.map(s=>s.toLowerCase());
+ if(strong.some(s=>s.includes('math'))) w.Maths-=5;
+ if(strong.some(s=>s.includes('phys'))) w.Physique-=4;
+ if(strong.some(s=>s.includes('science'))) w.Sciences-=4;
+
+ if(weakness==='Exercices'){w.Maths+=5;w.Physique+=4;w.Sciences+=3}
+ if(weakness==='Compréhension'){w.Maths+=4;w.Physique+=4;w.Sciences+=4}
+ if(weakness==='Mémoire'){w.Islamique+=3;w['Histoire-Géo']+=4}
+ if(weakness==='Procrastination'||weakness==='Organisation'){
+   // More frequent, shorter sessions rather than huge blocks.
+   w.Maths+=2;w.Physique+=1;w.Sciences+=1;
+ }
+ if(weakness==='Stress'){
+   // Keep the core balanced instead of overloading one subject.
+   w.Maths+=1;w.Physique+=1;w.Sciences+=1;
+ }
+
+ // Keep realistic floors/ceilings, then normalize to 100.
+ Object.keys(w).forEach(k=>w[k]=Math.max(6,Math.min(38,w[k])));
+ let total=Object.values(w).reduce((a,b)=>a+b,0);
+ Object.keys(w).forEach(k=>w[k]=w[k]/total*100);
+
+ // Convert weekly hours into usable study blocks.
+ const weekly=data.hours*7;
+ const round5=x=>Math.max(15,Math.round(x/5)*5);
+ const minutes={};
+ Object.keys(w).forEach(k=>minutes[k]=round5(weekly*60*w[k]/100));
+
+ // Ensure the core subjects have substantial weekly time when the user has enough time.
+ const minCore=weekly>=10?60:45;
+ ['Maths','Physique','Sciences'].forEach(k=>minutes[k]=Math.max(minutes[k],minCore));
+
+ // Rebalance after minimums.
+ let sum=Object.values(minutes).reduce((a,b)=>a+b,0);
+ if(sum>weekly*60){
+   let reducible=['Anglais','Islamique','Histoire-Géo'];
+   let excess=sum-weekly*60;
+   reducible.forEach(k=>{
+     let cut=Math.min(Math.max(0,minutes[k]-30),excess);
+     minutes[k]-=cut; excess-=cut;
+   });
+ }
+ sum=Object.values(minutes).reduce((a,b)=>a+b,0);
+ if(sum<weekly*60) minutes.Maths+=round5(weekly*60-sum);
+
+ // Display percentages based on the final allocation.
+ let finalTotal=Object.values(minutes).reduce((a,b)=>a+b,0);
+ const pct={};Object.keys(minutes).forEach(k=>pct[k]=Math.round(minutes[k]/finalTotal*100));
+
+ let priority;
+ if(weakness==='Exercices') priority='Exercices & sujets BAC';
+ else if(weakness==='Compréhension') priority='Compréhension active';
+ else if(weakness==='Mémoire') priority='Rappel actif + répétition espacée';
+ else if(weakness==='Stress') priority='Rythme stable + tests courts';
+ else priority='Régularité & organisation';
+
+ document.getElementById('hello').textContent='Hi '+data.name+'.';
+ document.getElementById('rHours').textContent=weekly.toFixed(1)+'h / semaine';
+ document.getElementById('rPriority').textContent=priority;
+
+ const methods={
+   'Maths': 'COMPRENDRE → refaire sans regarder → exercices progressifs → sujets BAC → carnet d’erreurs. 70% du temps en résolution, 30% en compréhension/correction.',
+   'Physique': 'Données + unités → situation → loi/modèle → calcul → vérification. Alterne cours ciblé et problèmes. Refaire les exercices ratés après quelques jours.',
+   'Sciences': 'Comprendre le mécanisme → analyser les documents → relier les indices → interpréter → conclure. Entraîne surtout la rédaction scientifique et les sujets BAC.',
+   'Anglais': 'Vocabulaire en rappel actif + lecture courte + grammaire ciblée + production écrite. 20–30 min plusieurs fois par semaine plutôt qu’un gros bloc.',
+   'Islamique': 'COMPRENDRE puis RAPPELER sans le cours. Découpe chaque leçon en notions/dalils/explications. Révision espacée : J0, J1, J3, J7, J14, J30.',
+   'Histoire-Géo': 'Comprendre avant de mémoriser. Histoire = chronologie + causes + événements + conséquences. Géographie = notions + chiffres/données + cartes/graphes + explication. Rappel actif et sujets.'
+ };
+
+ const arr=['Maths','Physique','Sciences','Histoire-Géo','Anglais','Islamique'];
+ const box=document.getElementById('subjects');box.innerHTML='';
+ arr.forEach((s,i)=>{
+   let sessions=Math.max(2,Math.round(minutes[s]/45));
+   if(s==='Maths'||s==='Physique'||s==='Sciences') sessions=Math.max(2,sessions);
+   const label=minutes[s]>=60 ? `${Math.floor(minutes[s]/60)}h ${minutes[s]%60?minutes[s]%60+'min':''}` : `${minutes[s]} min`;
+   const focus=(weakness==='Mémoire'&&(s==='Islamique'||s==='Histoire-Géo'))?'PRIORITÉ MÉMOIRE':
+               (weakness==='Exercices'&&['Maths','Physique','Sciences'].includes(s))?'PRIORITÉ EXERCICES':
+               (i===0?'CORE':'CONSOLIDATION');
+   box.innerHTML+=`<div class="subject">
+      <h3>${s} <span style="float:right;color:#9b91ff;font-size:12px">${pct[s]}%</span></h3>
+      <p><b>${label}/semaine</b> · ${sessions} sessions environ · ${focus}</p>
+      <div class="meter"><i style="width:${Math.min(100,pct[s]*2.5)}%"></i></div>
+      <p style="margin-top:10px">${methods[s]}</p>
+   </div>`;
+ });
+
+ // Add a realistic weekly rhythm to the dashboard.
+ const section=document.createElement('div');
+ section.className='section';
+ section.innerHTML=`<h2>Une semaine réaliste</h2>
+ <p style="color:#a8adbf;line-height:1.8">Le système privilégie des contacts répétés avec les matières plutôt que de gros blocs impossibles à tenir. Les matières de compréhension reviennent plusieurs fois dans la semaine; les matières de mémorisation reviennent en petites séances de rappel.</p>
+ <div class="subjectGrid">
+ ${['Samedi','Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi'].map((day,i)=>{
+   const primary=arr[i%3], secondary=arr[(i+1)%3];
+   const mem=arr[3+(i%3)];
+   return `<div class="subject"><h3>${day}</h3><p>• ${primary} — ${primary==='Maths'||primary==='Physique'||primary==='Sciences'?'60–90 min':'30–45 min'}<br>• ${secondary} — ${secondary==='Maths'||secondary==='Physique'||secondary==='Sciences'?'45–60 min':'25–35 min'}<br>• ${mem} — rappel ${mem==='Anglais'?'20–30':'25–35'} min</p></div>`;
+ }).join('')}
+ </div>`;
+ document.querySelector('.result').insertBefore(section,document.querySelector('.result .letter'));
+
+ document.querySelectorAll('.question').forEach(q=>q.style.display='none');
+ document.getElementById('result').style.display='block';
+ document.getElementById('prog').style.width='100%';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function makePDF(){
+ let rows=['Maths','Physique','Sciences','Histoire-Géo','Anglais','Islamique'].map(s=>{
+   return `${s}: ${minutesLabel(s)} / semaine — ${methodsLabel(s)}`;
+ }).join('\n');
+ function minutesLabel(s){
+   const el=[...document.querySelectorAll('.subject h3')].find(x=>x.textContent.includes(s));
+   return el?el.parentElement.querySelector('p').textContent.split('·')[0].trim():'';
+ }
+ function methodsLabel(s){
+   const map={
+    'Maths':'compréhension + exercices progressifs + sujets BAC + carnet d’erreurs',
+    'Physique':'modèles/lois + exercices + problèmes + correction des erreurs',
+    'Sciences':'analyse de documents + interprétation + rédaction scientifique',
+    'Anglais':'vocabulaire en rappel actif + lecture + grammaire + writing',
+    'Islamique':'compréhension + rappel actif + répétition espacée',
+    'Histoire-Géo':'compréhension + chronologie/notions + rappel actif + sujets'
+   };return map[s];
+ }
+ let text=`AMILIA — GUIDE PERSONNALISÉ BAC 2027
+
+Profil
+Filière : ${data.branch||'Non définie'}
+Temps disponible : ${data.hours||3} h/jour
+Obstacle principal : ${data.s6||'Organisation'}
+
+RÉPARTITION HEBDOMADAIRE
+${rows}
+
+RÈGLE CENTRALE
+Les pourcentages sont une allocation de temps de travail personnel, pas des coefficients officiels. Le plan s'adapte au niveau et aux difficultés.
+
+MÉTHODES
+Maths : comprendre → refaire sans regarder → exercices progressifs → sujets BAC → carnet d'erreurs.
+Physique : données/unités → situation → loi/modèle → calcul → vérification.
+Sciences : comprendre → analyser les documents → interpréter → conclure → rédiger.
+Anglais : petites séances répétées, rappel actif du vocabulaire, lecture, grammaire et production.
+Islamique : comprendre puis rappeler sans le cours; répétition espacée J0/J1/J3/J7/J14/J30.
+Histoire-Géo : comprendre avant de mémoriser; chronologie/notions/données/cartes puis rappel actif.
+
+SOUTIEN
+Tu n'as pas besoin d'être parfaite. Une mauvaise journée ne détruit pas tes efforts. Repose-toi si nécessaire, puis recommence avec le prochain petit pas.
+
+Je t'aime. Je suis avec toi les jours où tu réussis et les jours où tu doutes. Ta valeur ne dépend jamais d'une note. Je crois en toi même lorsque tu n'arrives plus à y croire.
+
+— Je suis là. Toujours. ❤️
+
+Note : le programme et les matières du BAC 2027 doivent être vérifiés contre les textes officiels du Ministère de l'Éducation nationale.`;
+ let w=window.open('','_blank');w.document.write('<html><head><title>Amilia — Guide BAC 2027</title></head><body style="font-family:Arial;max-width:800px;margin:50px auto;line-height:1.9;white-space:pre-wrap">'+text.replace(/</g,'&lt;')+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)
+}
+function toggleLang(){document.documentElement.dir=document.documentElement.dir==='ltr'?'rtl':'ltr';document.documentElement.lang=document.documentElement.dir==='rtl'?'ar':'fr';toast(document.documentElement.dir==='rtl'?'تم تفعيل العربية — واجهة الأسئلة الأساسية جاهزة ويمكن توسيع الترجمة الكاملة.':'Français activé.')}
+</script>
+</body>
+</html>
